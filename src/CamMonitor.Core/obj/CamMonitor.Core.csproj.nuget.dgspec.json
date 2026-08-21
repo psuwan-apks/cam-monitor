@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\psuwa\\OneDrive\\Desktop\\_dir4dev\\app-dotnet\\cam-monitor\\src\\CamMonitor.Core\\CamMonitor.Core.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\psuwa\\OneDrive\\Desktop\\_dir4dev\\app-dotnet\\cam-monitor\\src\\CamMonitor.Core\\CamMonitor.Core.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\psuwa\\OneDrive\\Desktop\\_dir4dev\\app-dotnet\\cam-monitor\\src\\CamMonitor.Core\\CamMonitor.Core.csproj",
+        "projectName": "CamMonitor.Core",
+        "projectPath": "C:\\Users\\psuwa\\OneDrive\\Desktop\\_dir4dev\\app-dotnet\\cam-monitor\\src\\CamMonitor.Core\\CamMonitor.Core.csproj",
+        "packagesPath": "C:\\Users\\psuwa\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\psuwa\\OneDrive\\Desktop\\_dir4dev\\app-dotnet\\cam-monitor\\src\\CamMonitor.Core\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\psuwa\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "FFMpegCore": {
+              "target": "Package",
+              "version": "[5.1.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.10, )"
+            },
+            "SixLabors.ImageSharp": {
+              "target": "Package",
+              "version": "[3.1.5, )"
+            },
+            "SixLabors.ImageSharp.Drawing": {
+              "target": "Package",
+              "version": "[2.1.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.412/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

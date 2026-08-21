@@ -1,0 +1,12 @@
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.csproj.AssemblyReference.cache
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.AssemblyInfoInputs.cache
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.AssemblyInfo.cs
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.csproj.CoreCompileInputs.cache
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\bin\Debug\net8.0\CamMonitor.Core.deps.json
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\bin\Debug\net8.0\CamMonitor.Core.dll
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\bin\Debug\net8.0\CamMonitor.Core.pdb
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.dll
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\refint\CamMonitor.Core.dll
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\CamMonitor.Core.pdb
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Core\obj\Debug\net8.0\ref\CamMonitor.Core.dll

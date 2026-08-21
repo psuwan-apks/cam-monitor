@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionGuard AI - IP Camera Monitor & Video Analytics</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-eye fa-beat-fade"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>VisionGuard<span>AI</span></h1>
+                    <span class="badge badge-online"><i class="fa-solid fa-circle"></i> SYSTEM LIVE</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#grid" class="nav-item active" data-tab="grid">
+                    <i class="fa-solid fa-table-cells-large"></i>
+                    <span>Live Video Grid</span>
+                </a>
+                <a href="#cameras" class="nav-item" data-tab="cameras">
+                    <i class="fa-solid fa-video"></i>
+                    <span>Camera Setup</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-tab="analytics">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI Video Analytics</span>
+                    <span class="nav-badge">AI</span>
+                </a>
+                <a href="#logs" class="nav-item" data-tab="logs">
+                    <i class="fa-solid fa-shield-cat"></i>
+                    <span>Alert Events</span>
+                    <span class="alert-count-badge" id="navAlertCount">0</span>
+                </a>
+                <a href="#settings" class="nav-item" data-tab="settings">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Live Performance Metrics Widget -->
+            <div class="metrics-widget">
+                <div class="widget-title"><i class="fa-solid fa-microchip"></i> System Telemetry</div>
+                <div class="metric-item">
+                    <span>CPU Load</span>
+                    <div class="progress-bar"><div class="progress-fill" id="cpuFill" style="width: 12%;"></div></div>
+                    <span class="metric-val" id="cpuVal">12%</span>
+                </div>
+                <div class="metric-item">
+                    <span>RAM Memory</span>
+                    <div class="progress-bar"><div class="progress-fill purple" id="ramFill" style="width: 24%;"></div></div>
+                    <span class="metric-val" id="ramVal">380 MB</span>
+                </div>
+                <div class="metric-item">
+                    <span>Active Streams</span>
+                    <span class="metric-val cyan" id="streamCountVal">4 / 4</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h2 id="pageTitle">Live Multi-Camera View</h2>
+                    <p id="pageSubtitle">Real-time video streaming & live AI event monitoring</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="view-selector">
+                        <label><i class="fa-solid fa-layer-group"></i> Layout:</label>
+                        <select id="layoutPresetSelect">
+                            <option value="2x2" selected>Grid 2x2 (4 Cameras)</option>
+                            <option value="1x1">Single View (1x1)</option>
+                            <option value="3x3">Grid 3x3 (9 Cameras)</option>
+                            <option value="1+5">Focus 1+5 View</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-outline" id="btnFullscreen">
+                        <i class="fa-solid fa-expand"></i> Fullscreen
+                    </button>
+                    <button class="btn btn-primary" id="btnQuickAddCam">
+                        <i class="fa-solid fa-plus"></i> Add Camera
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: LIVE VIDEO GRID DASHBOARD -->
+            <section id="tab-grid" class="tab-page active">
+                <div class="video-grid-container grid-2x2" id="videoGrid">
+                    <!-- Dynamic Camera Slots populated by JS -->
+                </div>
+            </section>
+
+            <!-- TAB 2: CAMERA CONFIGURATION & SETUP -->
+            <section id="tab-cameras" class="tab-page">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-sliders"></i> Camera Device Management</h3>
+                    <button class="btn btn-primary" id="btnOpenAddCamModal">
+                        <i class="fa-solid fa-video-slash"></i> Register New IP Camera
+                    </button>
+                </div>
+
+                <div class="card-grid" id="cameraCardsContainer">
+                    <!-- Dynamic Camera Cards -->
+                </div>
+            </section>
+
+            <!-- TAB 3: AI VIDEO ANALYTICS STUDIO -->
+            <section id="tab-analytics" class="tab-page">
+                <div class="analytics-layout">
+                    <div class="analytics-sidebar card">
+                        <h4><i class="fa-solid fa-gears"></i> AI Function Selector</h4>
+                        <div class="form-group">
+                            <label>Target Stream (Single or Multi Selectable):</label>
+                            <select id="aiCameraSelect">
+                                <!-- Camera Options -->
+                            </select>
+                        </div>
+
+                        <div class="ai-toggle-group">
+                            <div class="toggle-card">
+                                <div class="toggle-info">
+                                    <i class="fa-solid fa-person-walking-arrow-right icon-motion"></i>
+                                    <div>
+                                        <strong>Motion Detection</strong>
+                                        <small>Real-time frame differencing & bounding</small>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="aiMotionToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="slider-box">
+                                <label>Sensitivity Threshold: <span id="motionSensVal">30%</span></label>
+                                <input type="range" id="motionSensSlider" min="5" max="95" value="30">
+                            </div>
+
+                            <div class="toggle-card">
+                                <div class="toggle-info">
+                                    <i class="fa-solid fa-robot icon-ai"></i>
+                                    <div>
+                                        <strong>AI Object Classifier</strong>
+                                        <small>Detect Person, Vehicle, Face</small>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="aiObjectToggle" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="checkbox-options">
+                                <label><input type="checkbox" class="aiTargetCheck" value="Person" checked> Person</label>
+                                <label><input type="checkbox" class="aiTargetCheck" value="Vehicle" checked> Vehicle</label>
+                                <label><input type="checkbox" class="aiTargetCheck" value="Face" checked> Face</label>
+                            </div>
+
+                            <div class="toggle-card">
+                                <div class="toggle-info">
+                                    <i class="fa-solid fa-vector-square icon-tripwire"></i>
+                                    <div>
+                                        <strong>Virtual Tripwire</strong>
+                                        <small>Line crossing entry/exit counter</small>
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="aiTripwireToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-success btn-block" id="btnSaveAiSettings">
+                            <i class="fa-solid fa-floppy-disk"></i> Apply AI Configuration
+                        </button>
+                    </div>
+
+                    <div class="analytics-preview card">
+                        <div class="preview-header">
+                            <h4><i class="fa-solid fa-desktop"></i> Live Analytics Inspection View</h4>
+                            <span class="badge badge-ai-active"><i class="fa-solid fa-microchip"></i> AI PROCESSING ACTIVE</span>
+                        </div>
+                        
+                        <div class="canvas-preview-wrapper" id="aiPreviewWrapper">
+                            <img id="aiPreviewImg" src="/api/streams/1/mjpeg" alt="AI Live Preview">
+                            <canvas id="aiOverlayCanvas"></canvas>
+                        </div>
+                        
+                        <div class="ai-live-telemetry">
+                            <div class="tele-item"><i class="fa-solid fa-chart-line"></i> Motion Level: <strong id="teleMotion">0.0%</strong></div>
+                            <div class="tele-item"><i class="fa-solid fa-boxes-stacked"></i> Objects: <strong id="teleObjects">0</strong></div>
+                            <div class="tele-item"><i class="fa-solid fa-door-open"></i> Line Crossings: <strong id="teleCrossings">0</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ALERT EVENTS & LOGS -->
+            <section id="tab-logs" class="tab-page">
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-shield-cat"></i> Security Event Timeline & Snapshots</h3>
+                    <button class="btn btn-outline" id="btnRefreshLogs">
+                        <i class="fa-solid fa-rotate"></i> Refresh Logs
+                    </button>
+                </div>
+
+                <div class="logs-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Camera</th>
+                                <th>Event Type</th>
+                                <th>Details</th>
+                                <th>Confidence</th>
+                                <th>Snapshot</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <!-- Dynamic Event Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 5: SETTINGS -->
+            <section id="tab-settings" class="tab-page">
+                <div class="card max-w-700">
+                    <h3><i class="fa-solid fa-gear"></i> System Configurations</h3>
+                    <div class="form-group">
+                        <label>Storage Snapshot Directory:</label>
+                        <input type="text" class="form-control" value="wwwroot/snapshots" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Event Retention Period (Days):</label>
+                        <input type="number" class="form-control" value="14">
+                    </div>
+                    <div class="form-group">
+                        <label>Theme Option:</label>
+                        <select class="form-control" id="themeSelect">
+                            <option value="cyberpunk" selected>Cyberpunk Dark Mode</option>
+                            <option value="midnight">Midnight Blue</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ADD/EDIT CAMERA MODAL -->
+    <div class="modal" id="cameraModal">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h4 id="modalCamTitle"><i class="fa-solid fa-video"></i> Add New Camera</h4>
+                <button class="close-btn" id="btnCloseCamModal">&times;</button>
+            </div>
+            <form id="cameraForm">
+                <input type="hidden" id="camId" value="0">
+                <div class="form-group">
+                    <label>Camera Name:</label>
+                    <input type="text" id="camName" class="form-control" placeholder="e.g. Front Gate RTSP 1" required>
+                </div>
+                <div class="form-group">
+                    <label>Stream Type:</label>
+                    <select id="camStreamType" class="form-control">
+                        <option value="0">Synthetic Test Generator (sim://motion)</option>
+                        <option value="1">HTTP MJPEG Stream (http://...)</option>
+                        <option value="2">RTSP Stream (rtsp://...)</option>
+                        <option value="3">HLS Video Stream (.m3u8)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Stream Source URL / Sim Mode:</label>
+                    <input type="text" id="camUrl" class="form-control" placeholder="sim://motion or rtsp://192.168.1.100:554/ch0" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label>Username (Optional):</label>
+                        <input type="text" id="camUser" class="form-control">
+                    </div>
+                    <div class="form-group col">
+                        <label>Password (Optional):</label>
+                        <input type="password" id="camPass" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group col">
+                        <label>FPS Target:</label>
+                        <input type="number" id="camFps" class="form-control" value="15" min="1" max="30">
+                    </div>
+                    <div class="form-group col">
+                        <label>Group Tag:</label>
+                        <input type="text" id="camGroup" class="form-control" value="General">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btnCancelCamModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Save Camera</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SNAPSHOT VIEW MODAL -->
+    <div class="modal" id="snapshotModal">
+        <div class="modal-content card max-w-800">
+            <div class="modal-header">
+                <h4><i class="fa-solid fa-image"></i> Event Snapshot Preview</h4>
+                <button class="close-btn" id="btnCloseSnapshotModal">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="modalSnapshotImg" src="" style="max-width: 100%; border-radius: 8px;">
+                <p id="modalSnapshotDetails" class="mt-2 text-muted"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SignalR Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

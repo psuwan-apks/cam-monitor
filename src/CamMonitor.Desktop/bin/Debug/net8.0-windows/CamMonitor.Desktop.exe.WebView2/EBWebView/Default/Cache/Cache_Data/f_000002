@@ -1,0 +1,483 @@
+/**
+ * VisionGuard AI - IP Camera Monitor & AI Analytics Web View Controller
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // App State
+    let cameras = [];
+    let layouts = [];
+    let currentLayout = '2x2';
+    let aiConfigs = [];
+    let detectionEvents = [];
+    let hubConnection = null;
+
+    // DOM Elements
+    const navItems = document.querySelectorAll('.nav-item');
+    const tabPages = document.querySelectorAll('.tab-page');
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+
+    const videoGrid = document.getElementById('videoGrid');
+    const layoutPresetSelect = document.getElementById('layoutPresetSelect');
+    const cameraCardsContainer = document.getElementById('cameraCardsContainer');
+    const logsTableBody = document.getElementById('logsTableBody');
+    const navAlertCount = document.getElementById('navAlertCount');
+
+    // Modals
+    const cameraModal = document.getElementById('cameraModal');
+    const snapshotModal = document.getElementById('snapshotModal');
+    const cameraForm = document.getElementById('cameraForm');
+
+    // -----------------------------------------------------------------------
+    // Initialization
+    // -----------------------------------------------------------------------
+    async function init() {
+        setupNavigation();
+        setupEvents();
+        initSignalR();
+        await loadCameras();
+        await loadLayouts();
+        await loadAiConfigs();
+        await loadEventLogs();
+        renderGrid();
+        renderCameraSetupCards();
+        populateAiCameraDropdown();
+        startTelemetryPolling();
+    }
+
+    // -----------------------------------------------------------------------
+    // Navigation & Tabs
+    // -----------------------------------------------------------------------
+    function setupNavigation() {
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetTab = item.getAttribute('data-tab');
+
+                navItems.forEach(n => n.classList.remove('active'));
+                tabPages.forEach(p => p.classList.remove('active'));
+
+                item.classList.add('active');
+                document.getElementById(`tab-${targetTab}`).classList.add('active');
+
+                // Titles
+                switch (targetTab) {
+                    case 'grid':
+                        pageTitle.textContent = "Live Multi-Camera View";
+                        pageSubtitle.textContent = "Real-time video streaming & live AI event monitoring";
+                        break;
+                    case 'cameras':
+                        pageTitle.textContent = "Camera Device Configuration";
+                        pageSubtitle.textContent = "Configure RTSP, MJPEG, and synthetic camera feeds";
+                        break;
+                    case 'analytics':
+                        pageTitle.textContent = "AI & Image Processing Studio";
+                        pageSubtitle.textContent = "Configure Motion, Object Detection, and Virtual Tripwire pipelines";
+                        break;
+                    case 'logs':
+                        pageTitle.textContent = "Alert & Event Timeline";
+                        pageSubtitle.textContent = "Review captured snapshot alerts and security triggers";
+                        break;
+                    case 'settings':
+                        pageTitle.textContent = "System Preferences";
+                        pageSubtitle.textContent = "Manage storage directories, themes, and retention policies";
+                        break;
+                }
+            });
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // Data API Services
+    // -----------------------------------------------------------------------
+    async function loadCameras() {
+        try {
+            const res = await fetch('/api/cameras');
+            cameras = await res.json();
+        } catch (err) {
+            console.error("Error loading cameras:", err);
+        }
+    }
+
+    async function loadLayouts() {
+        try {
+            const res = await fetch('/api/layouts');
+            layouts = await res.json();
+        } catch (err) {
+            console.error("Error loading layouts:", err);
+        }
+    }
+
+    async function loadAiConfigs() {
+        try {
+            const res = await fetch('/api/analytics/configs');
+            aiConfigs = await res.json();
+        } catch (err) {
+            console.error("Error loading AI configs:", err);
+        }
+    }
+
+    async function loadEventLogs() {
+        try {
+            const res = await fetch('/api/analytics/events?limit=30');
+            detectionEvents = await res.json();
+            renderEventLogs();
+        } catch (err) {
+            console.error("Error loading event logs:", err);
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // Live Multi-Video Grid Rendering
+    // -----------------------------------------------------------------------
+    function renderGrid() {
+        videoGrid.className = `video-grid-container grid-${currentLayout}`;
+        videoGrid.innerHTML = '';
+
+        if (cameras.length === 0) {
+            videoGrid.innerHTML = `
+                <div class="card text-center py-5">
+                    <i class="fa-solid fa-video-slash fa-3x text-muted mb-3"></i>
+                    <h4>No IP Cameras Registered</h4>
+                    <p class="text-muted">Click "Add Camera" to configure video streams.</p>
+                </div>`;
+            return;
+        }
+
+        // Limit visible streams based on layout
+        let maxSlots = 4;
+        if (currentLayout === '1x1') maxSlots = 1;
+        if (currentLayout === '3x3') maxSlots = 9;
+        if (currentLayout === '1+5') maxSlots = 6;
+
+        const visibleCams = cameras.slice(0, maxSlots);
+
+        visibleCams.forEach((cam, idx) => {
+            const slot = document.createElement('div');
+            slot.className = 'video-slot';
+
+            const mjpegUrl = `/api/streams/${cam.id}/mjpeg?t=${Date.now()}`;
+
+            slot.innerHTML = `
+                <div class="video-header">
+                    <span><i class="fa-solid fa-video"></i> ${cam.name}</span>
+                    <div class="cam-status">
+                        <i class="fa-solid fa-circle text-emerald"></i> ${cam.fps} FPS
+                    </div>
+                </div>
+
+                <div class="video-feed-wrapper" id="feed-wrapper-${cam.id}">
+                    <div class="video-osd">
+                        <span class="osd-badge">LIVE</span>
+                        <span class="osd-badge">${cam.group}</span>
+                    </div>
+
+                    <img src="${mjpegUrl}" alt="${cam.name}" id="img-stream-${cam.id}" loading="lazy" 
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/640x360/0a0e17/00f2fe?text=Stream+Buffering...';">
+
+                    <div class="video-controls-overlay">
+                        <button class="btn-ctrl" title="Digital Zoom In" onclick="zoomStream(${cam.id}, 1.2)"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                        <button class="btn-ctrl" title="Reset Zoom" onclick="zoomStream(${cam.id}, 1.0)"><i class="fa-solid fa-compress"></i></button>
+                        <button class="btn-ctrl" title="Take Snapshot" onclick="captureSnapshot(${cam.id})"><i class="fa-solid fa-camera"></i></button>
+                        <button class="btn-ctrl" title="Focus AI Analysis" onclick="inspectCameraAi(${cam.id})"><i class="fa-solid fa-brain"></i></button>
+                    </div>
+                </div>
+            `;
+            videoGrid.appendChild(slot);
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // Camera Configuration Setup Page
+    // -----------------------------------------------------------------------
+    function renderCameraSetupCards() {
+        cameraCardsContainer.innerHTML = '';
+
+        cameras.forEach(cam => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 0.75rem;">
+                    <div>
+                        <h4 style="font-size: 1.1rem;"><i class="fa-solid fa-video"></i> ${cam.name}</h4>
+                        <small style="color: var(--text-muted);">${cam.url}</small>
+                    </div>
+                    <span class="badge ${cam.isEnabled ? 'badge-online' : 'badge-offline'}">
+                        ${cam.isEnabled ? 'ACTIVE' : 'DISABLED'}
+                    </span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem;">
+                    <div><strong>Group:</strong> ${cam.group}</div>
+                    <div><strong>Resolution:</strong> ${cam.width}x${cam.height} @ ${cam.fps} FPS</div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                    <button class="btn btn-outline" onclick="editCamera(${cam.id})"><i class="fa-solid fa-pen"></i> Edit</button>
+                    <button class="btn btn-danger" onclick="deleteCamera(${cam.id})"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `;
+            cameraCardsContainer.appendChild(card);
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // AI Video Analytics Studio
+    // -----------------------------------------------------------------------
+    function populateAiCameraDropdown() {
+        const select = document.getElementById('aiCameraSelect');
+        select.innerHTML = '';
+        cameras.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `${c.name} (${c.group})`;
+            select.appendChild(opt);
+        });
+
+        if (cameras.length > 0) {
+            loadAiConfigForSelectedCamera(cameras[0].id);
+        }
+    }
+
+    async function loadAiConfigForSelectedCamera(cameraId) {
+        try {
+            const res = await fetch(`/api/analytics/configs/${cameraId}`);
+            const config = await res.json();
+
+            document.getElementById('aiMotionToggle').checked = config.enableMotionDetection;
+            document.getElementById('motionSensSlider').value = config.motionSensitivity;
+            document.getElementById('motionSensVal').textContent = `${config.motionSensitivity}%`;
+            document.getElementById('aiObjectToggle').checked = config.enableObjectDetection;
+            document.getElementById('aiTripwireToggle').checked = config.enableTripwire;
+
+            document.getElementById('aiPreviewImg').src = `/api/streams/${cameraId}/mjpeg?t=${Date.now()}`;
+        } catch (err) {
+            console.error("Error loading AI config for camera:", err);
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // Event Logs Table
+    // -----------------------------------------------------------------------
+    function renderEventLogs() {
+        logsTableBody.innerHTML = '';
+        navAlertCount.textContent = detectionEvents.length;
+
+        if (detectionEvents.length === 0) {
+            logsTableBody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">No alert events triggered yet.</td></tr>`;
+            return;
+        }
+
+        detectionEvents.forEach(evt => {
+            const tr = document.createElement('tr');
+            const dateStr = new Date(evt.timestamp).toLocaleString();
+            let badgeClass = evt.eventType === 'TripwireCrossed' ? 'badge-danger' : 'badge-warning';
+
+            tr.innerHTML = `
+                <td style="font-family: var(--font-mono);">${dateStr}</td>
+                <td><strong>${evt.cameraName}</strong></td>
+                <td><span class="badge ${badgeClass}">${evt.eventType}</span></td>
+                <td>${evt.details || 'Detection Alert'}</td>
+                <td style="font-family: var(--font-mono);">${(evt.confidence * 100).toFixed(0)}%</td>
+                <td>
+                    ${evt.snapshotPath ? `<button class="btn btn-outline" style="padding: 2px 8px;" onclick="viewSnapshot('${evt.snapshotPath}', '${evt.cameraName} - ${evt.eventType}')"><i class="fa-solid fa-image"></i> View</button>` : '-'}
+                </td>
+            `;
+            logsTableBody.appendChild(tr);
+        });
+    }
+
+    // -----------------------------------------------------------------------
+    // SignalR Hub & Live Alerts
+    // -----------------------------------------------------------------------
+    function initSignalR() {
+        if (typeof signalR === 'undefined') return;
+
+        hubConnection = new signalR.HubConnectionBuilder()
+            .withUrl('/hubs/camera')
+            .withAutomaticReconnect()
+            .build();
+
+        hubConnection.on('ReceiveAlertEvent', (alertEvent) => {
+            detectionEvents.unshift(alertEvent);
+            if (detectionEvents.length > 50) detectionEvents.pop();
+            renderEventLogs();
+
+            // Flash visual indicator on camera frame wrapper
+            const feed = document.getElementById(`feed-wrapper-${alertEvent.cameraId}`);
+            if (feed) {
+                feed.style.outline = "3px solid #ff0055";
+                setTimeout(() => feed.style.outline = "none", 2000);
+            }
+        });
+
+        hubConnection.start().catch(err => console.error("SignalR Connection Error:", err));
+    }
+
+    // -----------------------------------------------------------------------
+    // System Telemetry Polling
+    // -----------------------------------------------------------------------
+    function startTelemetryPolling() {
+        setInterval(async () => {
+            try {
+                const res = await fetch('/api/analytics/metrics');
+                const metrics = await res.json();
+
+                document.getElementById('cpuFill').style.width = `${metrics.cpuUsagePercent}%`;
+                document.getElementById('cpuVal').textContent = `${metrics.cpuUsagePercent}%`;
+
+                document.getElementById('ramFill').style.width = `${Math.min(100, (metrics.memoryUsedMb / 1024) * 100)}%`;
+                document.getElementById('ramVal').textContent = `${metrics.memoryUsedMb} MB`;
+
+                document.getElementById('streamCountVal').textContent = `${metrics.activeStreamsCount} Active`;
+            } catch (e) {}
+        }, 3000);
+    }
+
+    // -----------------------------------------------------------------------
+    // Global UI Event Listeners
+    // -----------------------------------------------------------------------
+    function setupEvents() {
+        // Layout Preset Selector
+        layoutPresetSelect.addEventListener('change', (e) => {
+            currentLayout = e.target.value;
+            renderGrid();
+        });
+
+        // Add Camera Modal
+        document.getElementById('btnQuickAddCam').addEventListener('click', openAddCamModal);
+        document.getElementById('btnOpenAddCamModal').addEventListener('click', openAddCamModal);
+        document.getElementById('btnCloseCamModal').addEventListener('click', closeCamModal);
+        document.getElementById('btnCancelCamModal').addEventListener('click', closeCamModal);
+
+        // Snapshot Modal Close
+        document.getElementById('btnCloseSnapshotModal').addEventListener('click', () => {
+            snapshotModal.classList.remove('active');
+        });
+
+        // Camera Form Submit
+        cameraForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = parseInt(document.getElementById('camId').value);
+            const camData = {
+                id: id,
+                name: document.getElementById('camName').value,
+                streamType: parseInt(document.getElementById('camStreamType').value),
+                url: document.getElementById('camUrl').value,
+                username: document.getElementById('camUser').value,
+                password: document.getElementById('camPass').value,
+                fps: parseInt(document.getElementById('camFps').value),
+                group: document.getElementById('camGroup').value,
+                isEnabled: true
+            };
+
+            if (id === 0) {
+                await fetch('/api/cameras', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(camData) });
+            } else {
+                await fetch(`/api/cameras/${id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(camData) });
+            }
+
+            closeCamModal();
+            await loadCameras();
+            renderGrid();
+            renderCameraSetupCards();
+            populateAiCameraDropdown();
+        });
+
+        // AI Sensitivity Slider
+        const slider = document.getElementById('motionSensSlider');
+        slider.addEventListener('input', (e) => {
+            document.getElementById('motionSensVal').textContent = `${e.target.value}%`;
+        });
+
+        // AI Stream Selector
+        document.getElementById('aiCameraSelect').addEventListener('change', (e) => {
+            loadAiConfigForSelectedCamera(parseInt(e.target.value));
+        });
+
+        // Apply AI Config Button
+        document.getElementById('btnSaveAiSettings').addEventListener('click', async () => {
+            const cameraId = parseInt(document.getElementById('aiCameraSelect').value);
+            const targetChecks = Array.from(document.querySelectorAll('.aiTargetCheck:checked')).map(c => c.value).join(',');
+
+            const aiData = {
+                cameraId: cameraId,
+                enableMotionDetection: document.getElementById('aiMotionToggle').checked,
+                motionSensitivity: parseFloat(document.getElementById('motionSensSlider').value),
+                enableObjectDetection: document.getElementById('aiObjectToggle').checked,
+                targetObjects: targetChecks,
+                enableTripwire: document.getElementById('aiTripwireToggle').checked
+            };
+
+            await fetch(`/api/analytics/configs/${cameraId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(aiData)
+            });
+
+            alert('AI Configuration Applied to Stream!');
+        });
+    }
+
+    // Modal Helpers
+    function openAddCamModal() {
+        document.getElementById('modalCamTitle').innerHTML = '<i class="fa-solid fa-video"></i> Add New Camera';
+        document.getElementById('camId').value = "0";
+        cameraForm.reset();
+        cameraModal.classList.add('active');
+    }
+
+    function closeCamModal() {
+        cameraModal.classList.remove('active');
+    }
+
+    // Window Exposure for inline buttons
+    window.editCamera = async (id) => {
+        const cam = cameras.find(c => c.id === id);
+        if (!cam) return;
+
+        document.getElementById('modalCamTitle').innerHTML = '<i class="fa-solid fa-pen"></i> Edit Camera';
+        document.getElementById('camId').value = cam.id;
+        document.getElementById('camName').value = cam.name;
+        document.getElementById('camStreamType').value = cam.streamType;
+        document.getElementById('camUrl').value = cam.url;
+        document.getElementById('camUser').value = cam.username || '';
+        document.getElementById('camPass').value = cam.password || '';
+        document.getElementById('camFps').value = cam.fps;
+        document.getElementById('camGroup').value = cam.group;
+
+        cameraModal.classList.add('active');
+    };
+
+    window.deleteCamera = async (id) => {
+        if (confirm('Are you sure you want to delete this camera?')) {
+            await fetch(`/api/cameras/${id}`, { method: 'DELETE' });
+            await loadCameras();
+            renderGrid();
+            renderCameraSetupCards();
+        }
+    };
+
+    window.zoomStream = (id, scale) => {
+        const img = document.getElementById(`img-stream-${id}`);
+        if (img) img.style.transform = `scale(${scale})`;
+    };
+
+    window.captureSnapshot = (id) => {
+        window.open(`/api/streams/${id}/snapshot`, '_blank');
+    };
+
+    window.inspectCameraAi = (id) => {
+        const tabItem = document.querySelector('.nav-item[data-tab="analytics"]');
+        if (tabItem) tabItem.click();
+        document.getElementById('aiCameraSelect').value = id;
+        loadAiConfigForSelectedCamera(id);
+    };
+
+    window.viewSnapshot = (url, details) => {
+        document.getElementById('modalSnapshotImg').src = url;
+        document.getElementById('modalSnapshotDetails').textContent = details;
+        snapshotModal.classList.add('active');
+    };
+
+    // Run Initialization
+    init();
+});
