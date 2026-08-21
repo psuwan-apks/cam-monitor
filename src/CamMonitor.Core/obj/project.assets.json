@@ -327,7 +327,7 @@
           "buildTransitive/net6.0/_._": {}
         }
       },
-      "SixLabors.Fonts/2.0.4": {
+      "SixLabors.Fonts/2.0.8": {
         "type": "package",
         "compile": {
           "lib/net6.0/SixLabors.Fonts.dll": {
@@ -340,7 +340,7 @@
           }
         }
       },
-      "SixLabors.ImageSharp/3.1.5": {
+      "SixLabors.ImageSharp/3.1.7": {
         "type": "package",
         "compile": {
           "lib/net6.0/SixLabors.ImageSharp.dll": {
@@ -356,11 +356,11 @@
           "build/SixLabors.ImageSharp.props": {}
         }
       },
-      "SixLabors.ImageSharp.Drawing/2.1.4": {
+      "SixLabors.ImageSharp.Drawing/2.1.5": {
         "type": "package",
         "dependencies": {
-          "SixLabors.Fonts": "2.0.4",
-          "SixLabors.ImageSharp": "3.1.5"
+          "SixLabors.Fonts": "2.0.8",
+          "SixLabors.ImageSharp": "3.1.6"
         },
         "compile": {
           "lib/net6.0/SixLabors.ImageSharp.Drawing.dll": {
@@ -1059,10 +1059,10 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "SixLabors.Fonts/2.0.4": {
-      "sha512": "4+NKz8W36injp98lmmM07ncp08HAK8c6FZz8vLoKxRPfJeEVWpBHlLYEbQa5rcqKKYqxUv/RVCrb8XcPhfMKUQ==",
+    "SixLabors.Fonts/2.0.8": {
+      "sha512": "psTLKJVKaD8PKm+Bz/mSSNo4m0VCTYoJ97TF/ynxEWkn4sFUipI0rzE2V/KBtfU0TOn/gF/+1XBOEvusGZZMhA==",
       "type": "package",
-      "path": "sixlabors.fonts/2.0.4",
+      "path": "sixlabors.fonts/2.0.8",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1070,14 +1070,14 @@
         "lib/net6.0/SixLabors.Fonts.dll",
         "lib/net6.0/SixLabors.Fonts.xml",
         "sixlabors.fonts.128.png",
-        "sixlabors.fonts.2.0.4.nupkg.sha512",
+        "sixlabors.fonts.2.0.8.nupkg.sha512",
         "sixlabors.fonts.nuspec"
       ]
     },
-    "SixLabors.ImageSharp/3.1.5": {
-      "sha512": "lNtlq7dSI/QEbYey+A0xn48z5w4XHSffF8222cC4F4YwTXfEImuiBavQcWjr49LThT/pRmtWJRcqA/PlL+eJ6g==",
+    "SixLabors.ImageSharp/3.1.7": {
+      "sha512": "9fIOOAsyLFid6qKypM2Iy0Z3Q9yoanV8VoYAHtI2sYGMNKzhvRTjgFDHonIiVe+ANtxIxM6SuqUzj0r91nItpA==",
       "type": "package",
-      "path": "sixlabors.imagesharp/3.1.5",
+      "path": "sixlabors.imagesharp/3.1.7",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1086,14 +1086,14 @@
         "lib/net6.0/SixLabors.ImageSharp.dll",
         "lib/net6.0/SixLabors.ImageSharp.xml",
         "sixlabors.imagesharp.128.png",
-        "sixlabors.imagesharp.3.1.5.nupkg.sha512",
+        "sixlabors.imagesharp.3.1.7.nupkg.sha512",
         "sixlabors.imagesharp.nuspec"
       ]
     },
-    "SixLabors.ImageSharp.Drawing/2.1.4": {
-      "sha512": "p4VwtAABggDUhUS5zXldCZHVGfjJl76+SrBHY4biNQ8+890igFK6RL87qIv9GqvEjMcYOar1sPkf2iMQ6uq9/g==",
+    "SixLabors.ImageSharp.Drawing/2.1.5": {
+      "sha512": "cER1JfvshYDmTxw+gUy/x5e1xoNWhrD6s3AFf8rRUx9hWSXYdOFreQfUrM/QooMj0rF7+hkVtvGnV3EdMx4dxA==",
       "type": "package",
-      "path": "sixlabors.imagesharp.drawing/2.1.4",
+      "path": "sixlabors.imagesharp.drawing/2.1.5",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1101,7 +1101,7 @@
         "lib/net6.0/SixLabors.ImageSharp.Drawing.dll",
         "lib/net6.0/SixLabors.ImageSharp.Drawing.xml",
         "sixlabors.imagesharp.drawing.128.png",
-        "sixlabors.imagesharp.drawing.2.1.4.nupkg.sha512",
+        "sixlabors.imagesharp.drawing.2.1.5.nupkg.sha512",
         "sixlabors.imagesharp.drawing.nuspec"
       ]
     },
@@ -1322,8 +1322,8 @@
     "net8.0": [
       "FFMpegCore >= 5.1.0",
       "Microsoft.EntityFrameworkCore.Sqlite >= 8.0.10",
-      "SixLabors.ImageSharp >= 3.1.5",
-      "SixLabors.ImageSharp.Drawing >= 2.1.4"
+      "SixLabors.ImageSharp >= 3.1.7",
+      "SixLabors.ImageSharp.Drawing >= 2.1.5"
     ]
   },
   "packageFolders": {
@@ -1380,11 +1380,11 @@
           },
           "SixLabors.ImageSharp": {
             "target": "Package",
-            "version": "[3.1.5, )"
+            "version": "[3.1.7, )"
           },
           "SixLabors.ImageSharp.Drawing": {
             "target": "Package",
-            "version": "[2.1.4, )"
+            "version": "[2.1.5, )"
           }
         },
         "imports": [
@@ -1409,20 +1409,10 @@
   },
   "logs": [
     {
-      "code": "NU1903",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8",
-      "libraryId": "SixLabors.ImageSharp",
-      "targetGraphs": [
-        "net8.0"
-      ]
-    },
-    {
       "code": "NU1902",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Package 'SixLabors.ImageSharp' 3.1.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc",
+      "message": "Package 'SixLabors.ImageSharp' 3.1.7 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc",
       "libraryId": "SixLabors.ImageSharp",
       "targetGraphs": [
         "net8.0"

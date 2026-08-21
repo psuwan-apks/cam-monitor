@@ -6,6 +6,8 @@ C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.W
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\CamMonitor.Web.runtimeconfig.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\CamMonitor.Web.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\CamMonitor.Web.pdb
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\FFMpegCore.dll
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\Instances.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\Microsoft.Data.Sqlite.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
@@ -52,6 +54,7 @@ C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.W
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.AssemblyInfo.cs
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.csproj.CoreCompileInputs.cache
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.sourcelink.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\staticwebassets.build.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\staticwebassets\msbuild.CamMonitor.Web.Microsoft.AspNetCore.StaticWebAssets.props
@@ -66,5 +69,3 @@ C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.W
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.pdb
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\CamMonitor.Web.genruntimeconfig.cache
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\obj\Debug\net8.0\ref\CamMonitor.Web.dll
-C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\FFMpegCore.dll
-C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Web\bin\Debug\net8.0\Instances.dll

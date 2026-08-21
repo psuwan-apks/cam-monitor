@@ -27,7 +27,11 @@ namespace CamMonitor.Desktop
                 if (!serverRunning)
                 {
                     StartLocalWebServer();
-                    await WaitForServerAsync();
+                    bool ready = await WaitForServerAsync();
+                    if (!ready)
+                    {
+                        MessageBox.Show("Timed out waiting for CamMonitor Web server to start on http://localhost:5000.", "VisionGuard AI Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    }
                 }
 
                 await webView.EnsureCoreWebView2Async();
@@ -45,7 +49,7 @@ namespace CamMonitor.Desktop
         {
             try
             {
-                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(1) };
+                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };
                 var response = await client.GetAsync(WebUrl);
                 return response.IsSuccessStatusCode;
             }
@@ -60,7 +64,7 @@ namespace CamMonitor.Desktop
             string webProjectDir = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "..", "..", "CamMonitor.Web"));
             if (Directory.Exists(webProjectDir))
             {
-                var psi = new ProcessStartInfo("dotnet", "run")
+                var psi = new ProcessStartInfo("dotnet", "run --no-launch-profile --urls http://localhost:5000")
                 {
                     WorkingDirectory = webProjectDir,
                     UseShellExecute = false,
@@ -68,15 +72,30 @@ namespace CamMonitor.Desktop
                 };
                 _webServerProcess = Process.Start(psi);
             }
+            else
+            {
+                string webDll = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "CamMonitor.Web.dll");
+                if (File.Exists(webDll))
+                {
+                    var psi = new ProcessStartInfo("dotnet", $"\"{webDll}\" --urls http://localhost:5000")
+                    {
+                        WorkingDirectory = AppDomain.CurrentDomain.BaseDirectory,
+                        UseShellExecute = false,
+                        CreateNoWindow = true
+                    };
+                    _webServerProcess = Process.Start(psi);
+                }
+            }
         }
 
-        private async Task WaitForServerAsync()
+        private async Task<bool> WaitForServerAsync()
         {
-            for (int i = 0; i < 30; i++)
+            for (int i = 0; i < 40; i++)
             {
-                if (await CheckServerRunningAsync()) return;
+                if (await CheckServerRunningAsync()) return true;
                 await Task.Delay(500);
             }
+            return false;
         }
 
         private void MainWindow_Closed(object? sender, EventArgs e)
@@ -85,7 +104,7 @@ namespace CamMonitor.Desktop
             {
                 if (_webServerProcess != null && !_webServerProcess.HasExited)
                 {
-                    _webServerProcess.Kill();
+                    _webServerProcess.Kill(entireProcessTree: true);
                     _webServerProcess.Dispose();
                 }
             }

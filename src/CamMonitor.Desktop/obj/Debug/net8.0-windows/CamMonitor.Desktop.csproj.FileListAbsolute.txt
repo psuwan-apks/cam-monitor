@@ -12,6 +12,8 @@ C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.D
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\CamMonitor.Desktop.runtimeconfig.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\CamMonitor.Desktop.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\CamMonitor.Desktop.pdb
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\FFMpegCore.dll
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\Instances.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\Microsoft.Data.Sqlite.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\bin\Debug\net8.0-windows\Microsoft.EntityFrameworkCore.Abstractions.dll
@@ -71,6 +73,7 @@ C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.D
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonitor.Desktop.AssemblyInfoInputs.cache
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonitor.Desktop.AssemblyInfo.cs
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonitor.Desktop.csproj.CoreCompileInputs.cache
+C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonitor.Desktop.sourcelink.json
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonit.2AA50540.Up2Date
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\CamMonitor.Desktop.dll
 C:\Users\psuwa\OneDrive\Desktop\_dir4dev\app-dotnet\cam-monitor\src\CamMonitor.Desktop\obj\Debug\net8.0-windows\refint\CamMonitor.Desktop.dll

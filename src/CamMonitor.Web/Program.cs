@@ -12,12 +12,18 @@ using CamMonitor.Core.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configure default URL to http://localhost:5000 if not specified
+if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")) && !args.Any(a => a.StartsWith("--urls", StringComparison.OrdinalIgnoreCase)))
+{
+    builder.WebHost.UseUrls("http://localhost:5000");
+}
+
 // Add Services
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
 
 // Database
-string dbPath = Path.Combine(Directory.GetCurrentDirectory(), "cammonitor.db");
+string dbPath = Path.Combine(builder.Environment.ContentRootPath, "cammonitor.db");
 builder.Services.AddDbContext<CamDbContext>(options =>
     options.UseSqlite($"Data Source={dbPath}"));
 

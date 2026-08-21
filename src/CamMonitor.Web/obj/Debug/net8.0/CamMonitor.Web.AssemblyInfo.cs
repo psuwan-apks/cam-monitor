@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CamMonitor.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+539780eec0f9ec34d0880df765f6e90e74f0fba8")]
 [assembly: System.Reflection.AssemblyProductAttribute("CamMonitor.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CamMonitor.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
